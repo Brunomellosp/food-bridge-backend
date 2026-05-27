@@ -1,6 +1,16 @@
 package foodbridge.model.enums;
 
-public enum NgoCategory {
+public enum Category {
+    SUPERMERCADO,
+    RESTAURANTE,
+    PADARIA,
+    HOTEL,
+    DISTRIBUIDORA,
+    HORTIFRUTI,
+    INDUSTRIA,
+    BUFFET,
+    MERCADINHO,
+    PRODUTOR_RURAL,
     ABRIGO,
     BANCO_DE_ALIMENTOS,
     COZINHA_COMUNITARIA,

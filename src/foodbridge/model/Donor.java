@@ -1,6 +1,6 @@
 package foodbridge.model;
 
-import foodbridge.model.enums.DonorCategory;
+import foodbridge.model.enums.Category;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,5 +17,5 @@ public class Donor extends User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "category", nullable = false)
-    private DonorCategory category;
+    private Category category;
 }

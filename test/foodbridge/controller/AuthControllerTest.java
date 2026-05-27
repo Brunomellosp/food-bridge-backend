@@ -3,10 +3,10 @@ package foodbridge.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import foodbridge.dto.*;
 import foodbridge.exception.GlobalExceptionHandler;
-import foodbridge.model.enums.DonorCategory;
-import foodbridge.model.enums.NgoCategory;
+import foodbridge.model.enums.Category;
 import foodbridge.model.enums.UserType;
 import foodbridge.service.AuthService;
+import foodbridge.service.PasswordResetService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -31,7 +31,8 @@ class AuthControllerTest {
         @BeforeEach
         void setUp() {
                 authService = mock(AuthService.class);
-                AuthController controller = new AuthController(authService);
+                PasswordResetService passwordResetService = mock(PasswordResetService.class);
+                AuthController controller = new AuthController(authService, passwordResetService);
                 mockMvc = MockMvcBuilders.standaloneSetup(controller)
                                 .setControllerAdvice(new GlobalExceptionHandler())
                                 .build();
@@ -48,7 +49,7 @@ class AuthControllerTest {
                 request.setAddress("Rua A");
                 request.setPhone("11999998888");
                 request.setCnpj("12345678000195");
-                request.setCategory(DonorCategory.SUPERMERCADO);
+                request.setCategory(Category.SUPERMERCADO);
 
                 LoginResponse response = new LoginResponse(
                                 "jwt-token", UUID.randomUUID(), "Supermercado", "donor@test.com", UserType.DONOR);
@@ -73,7 +74,7 @@ class AuthControllerTest {
                 request.setAddress("Rua B");
                 request.setPhone("11888887777");
                 request.setCnpj("98765432000110");
-                request.setCategory(NgoCategory.ABRIGO);
+                request.setCategory(Category.ABRIGO);
 
                 LoginResponse response = new LoginResponse(
                                 "jwt-token", UUID.randomUUID(), "Abrigo", "ngo@test.com", UserType.NGO);
@@ -98,7 +99,7 @@ class AuthControllerTest {
                 request.setAddress("Rua");
                 request.setPhone("11999998888");
                 request.setCnpj("12345678000195");
-                request.setCategory(DonorCategory.SUPERMERCADO);
+                request.setCategory(Category.SUPERMERCADO);
 
                 when(authService.register(any(RegisterRequest.class)))
                                 .thenThrow(new IllegalArgumentException("E-mail já existente"));

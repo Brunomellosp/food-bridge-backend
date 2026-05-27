@@ -1,6 +1,6 @@
 package foodbridge.model;
 
-import foodbridge.model.enums.NgoCategory;
+import foodbridge.model.enums.Category;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,5 +17,5 @@ public class NGO extends User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "category", nullable = false)
-    private NgoCategory category;
+    private Category category;
 }

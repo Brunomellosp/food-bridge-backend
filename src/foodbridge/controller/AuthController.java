@@ -1,10 +1,13 @@
 package foodbridge.controller;
 
 import foodbridge.dto.ErrorResponse;
+import foodbridge.dto.ForgotPasswordRequest;
 import foodbridge.dto.LoginRequest;
 import foodbridge.dto.LoginResponse;
 import foodbridge.dto.RegisterRequest;
+import foodbridge.dto.ResetPasswordRequest;
 import foodbridge.service.AuthService;
+import foodbridge.service.PasswordResetService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final PasswordResetService passwordResetService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
@@ -38,5 +42,17 @@ public class AuthController {
         } catch (Exception e) {
             return ResponseEntity.status(401).body(new ErrorResponse("Email ou senha inválidos"));
         }
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        passwordResetService.sendResetCode(request);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        passwordResetService.resetPassword(request);
+        return ResponseEntity.ok().build();
     }
 }

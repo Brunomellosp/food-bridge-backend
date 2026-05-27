@@ -1,6 +1,6 @@
 package foodbridge.dto;
 
-import foodbridge.model.enums.DonorCategory;
+import foodbridge.model.enums.Category;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,5 +10,5 @@ import lombok.Setter;
 public class DonorRegisterRequest extends RegisterRequest {
 
     @NotNull(message = "É obrigatório indicar a categoria do doador")
-    private DonorCategory category;
+    private Category category;
 }

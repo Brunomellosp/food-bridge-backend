@@ -6,8 +6,7 @@ import foodbridge.dto.LoginResponse;
 import foodbridge.dto.NgoRegisterRequest;
 import foodbridge.model.Donor;
 import foodbridge.model.NGO;
-import foodbridge.model.enums.DonorCategory;
-import foodbridge.model.enums.NgoCategory;
+import foodbridge.model.enums.Category;
 import foodbridge.model.enums.UserType;
 import foodbridge.repository.UserRepository;
 import foodbridge.security.JwtTokenProvider;
@@ -54,7 +53,7 @@ class AuthServiceTest {
         request.setAddress("Rua A");
         request.setPhone("11999998888");
         request.setCnpj("12345678000195");
-        request.setCategory(DonorCategory.SUPERMERCADO);
+        request.setCategory(Category.SUPERMERCADO);
 
         when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
         when(userRepository.existsByCnpj(request.getCnpj())).thenReturn(false);
@@ -74,7 +73,7 @@ class AuthServiceTest {
         ArgumentCaptor<Donor> captor = ArgumentCaptor.forClass(Donor.class);
         verify(userRepository).save(captor.capture());
         assertThat(captor.getValue().getName()).isEqualTo("Supermercado");
-        assertThat(captor.getValue().getCategory()).isEqualTo(DonorCategory.SUPERMERCADO);
+        assertThat(captor.getValue().getCategory()).isEqualTo(Category.SUPERMERCADO);
     }
 
     @Test
@@ -87,7 +86,7 @@ class AuthServiceTest {
         request.setAddress("Rua B");
         request.setPhone("11888887777");
         request.setCnpj("98765432000110");
-        request.setCategory(NgoCategory.ABRIGO);
+        request.setCategory(Category.ABRIGO);
 
         when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
         when(userRepository.existsByCnpj(request.getCnpj())).thenReturn(false);
@@ -110,7 +109,7 @@ class AuthServiceTest {
         DonorRegisterRequest request = new DonorRegisterRequest();
         request.setEmail("dup@test.com");
         request.setCnpj("12345678000195");
-        request.setCategory(DonorCategory.SUPERMERCADO);
+        request.setCategory(Category.SUPERMERCADO);
         request.setUserType(UserType.DONOR);
 
         when(userRepository.existsByEmail(request.getEmail())).thenReturn(true);
@@ -125,7 +124,7 @@ class AuthServiceTest {
         NgoRegisterRequest request = new NgoRegisterRequest();
         request.setEmail("new@test.com");
         request.setCnpj("98765432000110");
-        request.setCategory(NgoCategory.ABRIGO);
+        request.setCategory(Category.ABRIGO);
         request.setUserType(UserType.NGO);
 
         when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);

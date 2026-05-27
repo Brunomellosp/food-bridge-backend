@@ -1,0 +1,53 @@
+type Query {
+  me: UserProfile!
+  donations(status: String, urgencyLevel: String, category: String): [Donation!]!
+  myDonations(status: String): [Donation!]!
+  myClaims: [Claim!]!
+  users: [UserProfile!]!
+}
+
+type UserProfile {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+  address: String!
+  lat: Float
+  lng: Float
+  phone: String!
+  cnpj: String!
+  category: String!
+  verified: Boolean!
+  joinedAt: String!
+}
+
+type Donation {
+  id: ID!
+  donorId: ID!
+  title: String!
+  description: String
+  category: String!
+  weightKg: Float!
+  quantity: Int!
+  expiryDate: String!
+  status: String!
+  urgencyLevel: String!
+  claimedByNgoId: ID
+  claimedAt: String
+  deliveredAt: String
+  imageEmoji: String!
+  portionsEstimate: Int!
+  createdAt: String!
+}
+
+type Claim {
+  id: ID!
+  donationId: ID!
+  ngoId: ID!
+  donorId: ID!
+  claimedAt: String!
+  confirmedAt: String
+  deliveredAt: String
+  weightKg: Float!
+  status: String!
+}
